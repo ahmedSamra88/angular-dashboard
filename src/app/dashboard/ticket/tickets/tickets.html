@@ -1,0 +1,14 @@
+<i>all systems are opertational.</i>
+@for (ticket of tickets; track ticket.id) {
+    <app-ticket [ticket]="ticket"></app-ticket>
+}
+<button (click)="openDialog()" app-button class="rounded-full shadow-5xl p-5
+ fixed bottom-5 right-5 left-auto w-16 h-16 cursor-pointer bg-blue-500 text-white block
+   hover:bg-blue-600">
+    <span ngProjectAs="icon" class=" transition-all ease-linear font-extrabold ">+</span>
+</button>
+@if(isOpenDialog){
+    <dialog class="rounded-lg shadow-2xl border border-gray-300 mb-6 fixed w-100 bottom-5 right-15 left-auto" open>
+        <app-new-ticket (addTask)="onAddTicketed($event)"></app-new-ticket>
+    </dialog>
+}

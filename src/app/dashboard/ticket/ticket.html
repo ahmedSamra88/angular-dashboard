@@ -1,0 +1,22 @@
+<!--ticket card with open close icon hid show request-->
+
+    <div class="ticket-item border border-gray-300 rounded-lg p-4 mb-4 shadow-sm hover:shadow-md transition-shadow duration-200">
+        <div class="flex justify-between items-center mb-2">
+            <h3 class="text-lg font-semibold text-gray-800">{{ ticket().title }}</h3>
+            <button (click)="toggleStatus()" class="font-bold text-xl cursor-pointer hover:text-gray-600">
+                @if(ticket().status==='closed'){
+                    <span>&#11205;</span>
+                }@else {
+                    <span>&#11206;</span>
+                }
+            </button>
+        </div>
+        @if(ticket().status === 'open'){
+            
+            <p class="text-gray-600 mb-2">{{ ticket().request }}</p>
+            <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">Status: <strong>{{ ticket().status }}</strong></span>
+                <span class="text-sm text-gray-400">Created at: {{ ticket().createdAt | date }}</span>
+            </div>
+        }
+    </div>

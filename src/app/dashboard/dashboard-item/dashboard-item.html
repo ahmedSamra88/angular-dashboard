@@ -1,0 +1,18 @@
+
+<div class="dashboard grid grid-cols-3 my-3 gap-4 p-5">
+    <app-wrapper
+    title="server status"
+    [image]="{ path: 'status.png', alt: 'server options' }">    
+        <app-server-status/>
+    </app-wrapper>
+    <app-wrapper
+    title="trafic"
+    [image]="{ path: 'globe.png', alt: 'more options' }">
+        <app-traffic/>
+    </app-wrapper>
+    <app-wrapper
+        title="ticket"
+        [image]="{ path: 'list.png', alt: 'ticket options' }">
+        <app-tickets/>
+    </app-wrapper>
+</div>

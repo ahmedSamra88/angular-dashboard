@@ -1,0 +1,9 @@
+
+    <p class="capitalize">last 7 days trafic.</p>
+    
+    <div id="chart">
+    @for (dataPoint of dummyTrafficData; track dataPoint.id) {
+        <div [style.height]="(dataPoint.value / maxTraffic) * 100 + '%'"></div>
+    }
+    </div>
+    <i>all systems are opertational.</i>
